@@ -37,7 +37,7 @@ LinkedListStatus linkedlist_clear(LinkedList *list);
 LinkedListStatus linkedlist_getcount(LinkedList *list, size_t *count);
 
 LinkedListStatus linkedlist_exists(LinkedList *list, void *value, bool *exists);
-LinkedListStatus linkedlist_indexof(LinkedList *list, void *value, int *index);
+LinkedListStatus linkedlist_indexof(LinkedList *list, void *value, size_t *index);
 
 LinkedListStatus linkedlist_get(LinkedList *list, size_t index, void *value);
 LinkedListStatus linkedlist_set(LinkedList *list, size_t index, void *value);

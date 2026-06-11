@@ -143,7 +143,7 @@ LinkedListStatus linkedlist_exists(LinkedList *list, void *value, bool *exists)
     return LINKEDLIST_OK;
 }
 
-LinkedListStatus linkedlist_indexof(LinkedList *list, void *value, int *index)
+LinkedListStatus linkedlist_indexof(LinkedList *list, void *value, size_t *index)
 {
     if (list == NULL || value == NULL || index == NULL)
     {
@@ -153,7 +153,7 @@ LinkedListStatus linkedlist_indexof(LinkedList *list, void *value, int *index)
     *index = -1;
 
     LinkedListNode *node = list->start;
-    for (int i = 0; i < list->count; i++)
+    for (size_t i = 0; i < list->count; i++)
     {
         if (list->compare(node->value, value))
         {
