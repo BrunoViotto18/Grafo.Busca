@@ -300,9 +300,7 @@ void execute_dfs(WeightedGraph *graph)
     int start;
     while (true)
     {
-        start = read_int(
-            "Digite o vértice inicial: ",
-            "Valor de vértice inválido, tente novamente!");
+        start = read_int("Digite o vértice inicial: ", "Valor de vértice inválido, tente novamente!");
 
         if (start < 0 || start >= graph->length)
         {
@@ -314,11 +312,7 @@ void execute_dfs(WeightedGraph *graph)
     }
 
     LinkedList *path;
-    linkedlist_new(
-        &path,
-        sizeof(int),
-        linkedlist_compare_int,
-        NULL);
+    linkedlist_new(&path, sizeof(int), linkedlist_compare_int, NULL);
 
     printf("Caminhos possíveis encontrados: \n");
     execute_dfs_recursive(graph, start, path);
@@ -334,9 +328,7 @@ void execute_dijkstra(WeightedGraph *graph)
     int start;
     while (true)
     {
-        start = read_int(
-            "Digite o vértice inicial: ",
-            "Valor de vértice inválido, tente novamente!");
+        start = read_int("Digite o vértice inicial: ", "Valor de vértice inválido, tente novamente!");
 
         if (start < 0 || start >= graph->length)
         {
@@ -350,9 +342,7 @@ void execute_dijkstra(WeightedGraph *graph)
     int destination;
     while (true)
     {
-        destination = read_int(
-            "Digite o vértice de destino: ",
-            "Valor de vértice inválido, tente novamente!");
+        destination = read_int("Digite o vértice de destino: ", "Valor de vértice inválido, tente novamente!");
 
         if (destination < 0 || destination >= graph->length)
         {
@@ -363,20 +353,11 @@ void execute_dijkstra(WeightedGraph *graph)
         break;
     }
 
-    int *distances = malloc(
-        graph->length * sizeof(*distances));
+    int *distances = malloc(graph->length * sizeof(*distances));
+    int *previous = malloc(graph->length * sizeof(*previous));
+    bool *visited = calloc(graph->length, sizeof(*visited));
 
-    int *previous = malloc(
-        graph->length * sizeof(*previous));
-
-    bool *visited = calloc(
-        graph->length,
-        sizeof(*visited));
-
-    if (
-        distances == NULL ||
-        previous == NULL ||
-        visited == NULL)
+    if (distances == NULL || previous == NULL || visited == NULL)
     {
         free(distances);
         free(previous);
@@ -467,10 +448,7 @@ void execute_dijkstra(WeightedGraph *graph)
     console_wait_for_enter();
 }
 
-void execute_dfs_recursive(
-    WeightedGraph *graph,
-    int vertex,
-    LinkedList *path)
+void execute_dfs_recursive(WeightedGraph *graph, int vertex, LinkedList *path)
 {
     linkedlist_append(path, &vertex);
 
@@ -513,8 +491,7 @@ void print_path(LinkedList *path)
     size_t index = 0;
     int vertex;
 
-    while (
-        linkedlist_iterator_next(iterator, &vertex) == LINKEDLIST_ITERATOR_OK)
+    while (linkedlist_iterator_next(iterator, &vertex) == LINKEDLIST_ITERATOR_OK)
     {
         printf("%d", vertex);
 
@@ -534,7 +511,6 @@ void print_path(LinkedList *path)
 void print_shortest_path(const int *previous, int destination)
 {
     LinkedList *path;
-
     linkedlist_new(&path, sizeof(int), linkedlist_compare_int, NULL);
 
     int vertex = destination;
