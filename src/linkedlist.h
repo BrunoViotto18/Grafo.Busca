@@ -46,7 +46,9 @@ LinkedListStatus linkedlist_append(LinkedList *list, void *value);
 LinkedListStatus linkedlist_prepend(LinkedList *list, void *value);
 
 LinkedListStatus linkedlist_remove(LinkedList *list, void *value);
-LinkedListStatus linkedlist_removeat(LinkedList *list, size_t index);
+LinkedListStatus linkedlist_remove_at(LinkedList *list, size_t index);
+LinkedListStatus linkedlist_remove_first(LinkedList *list);
+LinkedListStatus linkedlist_remove_last(LinkedList *list);
 
 LinkedListStatus linkedlist_iterator_new(LinkedList *list, LinkedListIterator **iterator);
 void linkedlist_iterator_free(LinkedListIterator *iterator);

@@ -294,7 +294,7 @@ LinkedListStatus linkedlist_remove(LinkedList *list, void *value)
     return LINKEDLIST_OK;
 }
 
-LinkedListStatus linkedlist_removeat(LinkedList *list, size_t index)
+LinkedListStatus linkedlist_remove_at(LinkedList *list, size_t index)
 {
     if (list == NULL)
     {
@@ -322,6 +322,36 @@ LinkedListStatus linkedlist_removeat(LinkedList *list, size_t index)
     list->version++;
 
     return LINKEDLIST_OK;
+}
+
+LinkedListStatus linkedlist_remove_first(LinkedList *list)
+{
+    if (list == NULL)
+    {
+        return LINKEDLIST_NULL_ARGUMENT;
+    }
+
+    if (list->count == 0)
+    {
+        return LINKEDLIST_OK;
+    }
+
+    return linkedlist_remove_at(list, 0);
+}
+
+LinkedListStatus linkedlist_remove_last(LinkedList *list)
+{
+    if (list == NULL)
+    {
+        return LINKEDLIST_NULL_ARGUMENT;
+    }
+
+    if (list->count == 0)
+    {
+        return LINKEDLIST_OK;
+    }
+
+    return linkedlist_remove_at(list, list->count - 1);
 }
 
 LinkedListStatus linkedlist_iterator_new(LinkedList *list, LinkedListIterator **iterator)
