@@ -30,23 +30,23 @@ enum LinkedListIteratorStatus
 typedef bool (*LinkedListCompareFunction)(const void *left, const void *right);
 typedef void (*LinkedListFreeFunction)(const void *value);
 
-LinkedListStatus linkedlist_new(LinkedList **list, size_t element_size, LinkedListCompareFunction compare);
-void linkedlist_free(LinkedList *list, LinkedListFreeFunction free_function);
+LinkedListStatus linkedlist_new(LinkedList **list, size_t element_size, LinkedListCompareFunction compare_function, LinkedListFreeFunction free_function);
+void linkedlist_free(LinkedList *list);
 
-LinkedListStatus linkedlist_clear(LinkedList *list, LinkedListFreeFunction free_function);
+LinkedListStatus linkedlist_clear(LinkedList *list);
 LinkedListStatus linkedlist_getcount(LinkedList *list, size_t *count);
 
 LinkedListStatus linkedlist_exists(LinkedList *list, void *value, bool *exists);
 
 LinkedListStatus linkedlist_get(LinkedList *list, size_t index, void *value);
-LinkedListStatus linkedlist_set(LinkedList *list, size_t index, void *value, LinkedListFreeFunction free_function);
+LinkedListStatus linkedlist_set(LinkedList *list, size_t index, void *value);
 
 LinkedListStatus linkedlist_insert(LinkedList *list, size_t index, void *value);
 LinkedListStatus linkedlist_append(LinkedList *list, void *value);
 LinkedListStatus linkedlist_prepend(LinkedList *list, void *value);
 
-LinkedListStatus linkedlist_remove(LinkedList *list, void *value, LinkedListFreeFunction free_function);
-LinkedListStatus linkedlist_removeat(LinkedList *list, size_t index, LinkedListFreeFunction free_function);
+LinkedListStatus linkedlist_remove(LinkedList *list, void *value);
+LinkedListStatus linkedlist_removeat(LinkedList *list, size_t index);
 
 LinkedListStatus linkedlist_iterator_new(LinkedList *list, LinkedListIterator **iterator);
 void linkedlist_iterator_free(LinkedListIterator *iterator);

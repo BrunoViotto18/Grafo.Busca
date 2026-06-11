@@ -14,6 +14,7 @@ struct LinkedList
     size_t count;
     size_t element_size;
     LinkedListCompareFunction compare;
+    LinkedListFreeFunction free;
     size_t version;
 };
 
@@ -37,9 +38,9 @@ static LinkedListNode *get_node_at_index(LinkedList *list, size_t index);
 static LinkedListNode *new_node(LinkedList *list, void *value);
 static void detach_node(LinkedList *list, LinkedListNode *node);
 
-LinkedListStatus linkedlist_new(LinkedList **list, size_t element_size, LinkedListCompareFunction compare)
+LinkedListStatus linkedlist_new(LinkedList **list, size_t element_size, LinkedListCompareFunction compare_function, LinkedListFreeFunction free_function)
 {
-    if (list == NULL || compare == NULL)
+    if (list == NULL || compare_function == NULL)
     {
         return LINKEDLIST_NULL_ARGUMENT;
     }
@@ -61,7 +62,8 @@ LinkedListStatus linkedlist_new(LinkedList **list, size_t element_size, LinkedLi
     new->end = NULL;
     new->count = 0;
     new->element_size = element_size;
-    new->compare = compare;
+    new->compare = compare_function;
+    new->free = free_function;
     new->version = 0;
 
     *list = new;
@@ -69,19 +71,19 @@ LinkedListStatus linkedlist_new(LinkedList **list, size_t element_size, LinkedLi
     return LINKEDLIST_OK;
 }
 
-void linkedlist_free(LinkedList *list, LinkedListFreeFunction free_function)
+void linkedlist_free(LinkedList *list)
 {
     if (list == NULL)
     {
         return;
     }
 
-    linkedlist_clear(list, free_function);
+    linkedlist_clear(list);
 
     free(list);
 }
 
-LinkedListStatus linkedlist_clear(LinkedList *list, LinkedListFreeFunction free_function)
+LinkedListStatus linkedlist_clear(LinkedList *list)
 {
     if (list == NULL)
     {
@@ -96,9 +98,9 @@ LinkedListStatus linkedlist_clear(LinkedList *list, LinkedListFreeFunction free_
     LinkedListNode *node = list->start;
     while (node != NULL)
     {
-        if (free_function != NULL)
+        if (list->free != NULL)
         {
-            free_function(node->value);
+            list->free(node->value);
         }
 
         LinkedListNode *next = node->next;
@@ -160,7 +162,7 @@ LinkedListStatus linkedlist_get(LinkedList *list, size_t index, void *value)
     return LINKEDLIST_OK;
 }
 
-LinkedListStatus linkedlist_set(LinkedList *list, size_t index, void *value, LinkedListFreeFunction free_function)
+LinkedListStatus linkedlist_set(LinkedList *list, size_t index, void *value)
 {
     if (list == NULL || value == NULL)
     {
@@ -174,9 +176,9 @@ LinkedListStatus linkedlist_set(LinkedList *list, size_t index, void *value, Lin
 
     LinkedListNode *node = get_node_at_index(list, index);
 
-    if (free_function != NULL)
+    if (list->free != NULL)
     {
-        free_function(node->value);
+        list->free(node->value);
     }
 
     memcpy(node->value, value, list->element_size);
@@ -262,7 +264,7 @@ LinkedListStatus linkedlist_prepend(LinkedList *list, void *value)
     return linkedlist_insert(list, 0, value);
 }
 
-LinkedListStatus linkedlist_remove(LinkedList *list, void *value, LinkedListFreeFunction free_function)
+LinkedListStatus linkedlist_remove(LinkedList *list, void *value)
 {
     if (list == NULL || value == NULL)
     {
@@ -278,9 +280,9 @@ LinkedListStatus linkedlist_remove(LinkedList *list, void *value, LinkedListFree
 
     detach_node(list, node);
 
-    if (free_function != NULL)
+    if (list->free != NULL)
     {
-        free_function(node->value);
+        list->free(node->value);
     }
 
     free(node);
@@ -292,7 +294,7 @@ LinkedListStatus linkedlist_remove(LinkedList *list, void *value, LinkedListFree
     return LINKEDLIST_OK;
 }
 
-LinkedListStatus linkedlist_removeat(LinkedList *list, size_t index, LinkedListFreeFunction free_function)
+LinkedListStatus linkedlist_removeat(LinkedList *list, size_t index)
 {
     if (list == NULL)
     {
@@ -308,9 +310,9 @@ LinkedListStatus linkedlist_removeat(LinkedList *list, size_t index, LinkedListF
 
     detach_node(list, node);
 
-    if (free_function != NULL)
+    if (list->free != NULL)
     {
-        free_function(node->value);
+        list->free(node->value);
     }
 
     free(node);
