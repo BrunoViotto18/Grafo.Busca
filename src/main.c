@@ -68,34 +68,7 @@ int main(void)
 
 WeightedGraph *graph_new()
 {
-    char buffer[8];
-
-    int vertex_count;
-    while (true)
-    {
-        printf("Digite o número de cruzamentos/vértices: ");
-        fgets(buffer, sizeof(buffer), stdin);
-
-        console_clear();
-
-        if (sscanf(buffer, "%d", &vertex_count) != 1)
-        {
-            printf("Número de cruzamentos/vértices inválido, tente novamente!");
-            console_wait_for_enter();
-            console_clear();
-            continue;
-        }
-
-        if (vertex_count < 6)
-        {
-            printf("Número de cruzamentos/vértices deve ser no mínimo 6, tente novamente!");
-            console_wait_for_enter();
-            console_clear();
-            continue;
-        }
-
-        break;
-    }
+    int vertex_count = 6;
 
     WeightedGraph *graph = malloc(sizeof(WeightedGraph));
 
@@ -306,6 +279,7 @@ void execute_bfs(WeightedGraph *graph)
     }
     linkedlist_free(queue);
 
+    printf("Ruas encontradas na busca em largura: \n");
     LinkedListIterator *iterator;
     linkedlist_iterator_new(visited_nodes, &iterator);
     int vertex;
@@ -346,6 +320,7 @@ void execute_dfs(WeightedGraph *graph)
         linkedlist_compare_int,
         NULL);
 
+    printf("Caminhos possíveis encontrados: \n");
     execute_dfs_recursive(graph, start, path);
 
     linkedlist_free(path);
@@ -480,7 +455,7 @@ void execute_dijkstra(WeightedGraph *graph)
     }
     else
     {
-        printf("%d\n", distances[destination]);
+        printf("Menor distância: %d\n", distances[destination]);
         print_shortest_path(previous, destination);
     }
 
